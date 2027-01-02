@@ -886,7 +886,7 @@ body:has(#screen-home.active){background:#ececec}
 
 <div class="header">
   <div class="header-title"><span class="dot"></span>蕭氏學人班 管理系統</div>
-  <div class="header-badge">中一區 ‧ 2026年版 ‧ <span id="date-badge"></span></div>
+  <div class="header-badge">中一區 ‧ 2027年版 ‧ <span id="date-badge"></span></div>
 </div>
 
 <nav class="nav">
@@ -896,7 +896,6 @@ body:has(#screen-home.active){background:#ececec}
   <button class="nav-btn" onclick="showPage('attendance',this)">✅ 出席統計</button>
   <button class="nav-btn" onclick="showPage('bento',this)">🍱 便當分配</button>
   <button class="nav-btn" id="nav-manage" onclick="showPage('manage',this)">⚙️ 資料輸入及編輯</button>
-  <button class="nav-btn" onclick="showPage('record',this);renderRecord()">📅 出席記錄</button>
   <button class="nav-btn" id="nav-btn-birthday" onclick="showPage('birthday',this);renderBirthdayPage()">🎂 生日名單</button>
 </nav>
 
@@ -918,8 +917,8 @@ body:has(#screen-home.active){background:#ececec}
     <div class="note-box" style="background:#f0f8ff;border-color:#b8d4e8;">
       <div class="note-title" style="color:#1565c0;">🍱 便當備餐資訊</div>
       <div class="note-text" style="color:#1a3a5c;" id="bento-info-note">
-        本月負責：<strong id="bento-cur-area">計算中</strong>　｜　輪流期間：2026年3月 ~ 2027年1月　｜　輪流次數：11次<br>
-        組別順序：太平區 → 台中區 → 坪林區
+        本月負責：<strong id="bento-cur-area">計算中</strong>　｜　輪流期間：2027年3月 ~ 2028年1月　｜　輪流次數：11次<br>
+        負責區依當月課程的服務單位
       </div>
     </div>
   </div>
@@ -945,7 +944,7 @@ body:has(#screen-home.active){background:#ececec}
             <span>🔍</span>
             <input type="text" placeholder="搜尋姓名或家庭…" oninput="searchMembers(this.value)">
           </div>
-          <button type="button" onclick="resetAllAttend();" style="padding:7px 18px;background:#6a1b9a;color:white;border:none;border-radius:20px;font-size:0.8rem;font-weight:700;cursor:pointer;font-family:'Noto Sans TC',sans-serif;display:flex;align-items:center;gap:4px;white-space:nowrap;">🔄 清除出席記錄</button>
+          <button type="button" onclick="resetAllAttend();" style="padding:7px 18px;background:#6a1b9a;color:white;border:none;border-radius:20px;font-size:0.8rem;font-weight:700;cursor:pointer;font-family:'Noto Sans TC',sans-serif;display:flex;align-items:center;gap:4px;white-space:nowrap;">🔄 清除參班資料</button>
           <button type="button" onclick="openMembersImportPanel()" style="padding:7px 18px;background:#0f6e3a;color:white;border:none;border-radius:20px;font-size:0.8rem;font-weight:700;cursor:pointer;font-family:'Noto Sans TC',sans-serif;display:flex;align-items:center;gap:4px;white-space:nowrap;">📊 匯入參班名單</button>
           <button type="button" class="btn-add-member" onclick="goToManagePage()" style="margin-left:0;background:var(--gold);color:var(--ink);font-weight:700;">⚙️ 資料輸入及編輯</button>
         </div>
@@ -1244,10 +1243,10 @@ body:has(#screen-home.active){background:#ececec}
         <div style="padding:1.4rem 1.2rem;border-right:1px solid var(--border);display:flex;flex-direction:column;">
           <div style="display:flex;align-items:center;gap:0.4rem;margin-bottom:0.9rem;">
             <span style="font-size:1rem;">📋</span>
-            <span style="font-size:0.82rem;font-weight:700;color:#c0392b;letter-spacing:0.05em;">出席記錄</span>
+            <span style="font-size:0.82rem;font-weight:700;color:#c0392b;letter-spacing:0.05em;">參班清除</span>
           </div>
           <div style="display:flex;flex-direction:column;gap:0.5rem;flex:1;justify-content:center;">
-            <button type="button" onclick="resetAllAttend();" style="padding:8px 0;width:100%;background:#6a1b9a;color:white;border:none;border-radius:9px;font-size:0.8rem;font-weight:700;cursor:pointer;font-family:'Noto Sans TC',sans-serif;">🔄 清除出席記錄</button>
+            <button type="button" onclick="resetAllAttend();" style="padding:8px 0;width:100%;background:#6a1b9a;color:white;border:none;border-radius:9px;font-size:0.8rem;font-weight:700;cursor:pointer;font-family:'Noto Sans TC',sans-serif;">🔄 清除參班資料</button>
           </div>
         </div>
 
@@ -1284,12 +1283,6 @@ body:has(#screen-home.active){background:#ececec}
   </div>
 
 
-  <!-- ══ PAGE 5: RECORD ══ -->
-  <div class="page" id="page-record">
-    <div class="section-title">📅 學員出席記錄表（2026/3 ~ 2027/1）</div>
-    <div id="record-page-content"></div>
-  </div>
-
   <!-- ══ PAGE: BIRTHDAY（生日名單）══ -->
   <div class="page" id="page-birthday">
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.7rem;margin-bottom:1.2rem;">
@@ -1325,19 +1318,7 @@ body:has(#screen-home.active){background:#ececec}
     </div>
   </div>
 
-  <!-- ══ FULL ATTENDANCE (全勤) MODAL ══ -->
-  <div class="modal-overlay" id="full-attendance-modal">
-    <div class="modal" style="max-width:460px;">
-      <div class="modal-title">🏆 全勤名單</div>
-      <div id="full-attendance-content" style="background:#fffbf0;border:1px solid #e8d5a0;border-radius:10px;padding:1rem 1.2rem;font-size:0.92rem;color:var(--ink);line-height:2;white-space:pre-wrap;max-height:50vh;overflow-y:auto;"></div>
-      <div class="modal-actions">
-        <button class="btn-cancel" onclick="closeFullAttendanceModal()">關閉</button>
-        <button class="btn-confirm" style="background:#06C755;" onclick="lineShareFullAttendance()">💬 開啟 LINE 回報</button>
-      </div>
-    </div>
-  </div>
-
-</div><!-- end main -->
+  </div><!-- end main -->
 
 </div><!-- end screen-app -->
 
@@ -1699,17 +1680,17 @@ function restoreMembers(file) {
 
 // ── 出席記錄月份（須定義在 syncAll 之前）──
 const RECORD_MONTHS = [
-  {year:2026,month:3,label:'2026/3'},
-  {year:2026,month:4,label:'2026/4'},
-  {year:2026,month:5,label:'2026/5'},
-  {year:2026,month:6,label:'2026/6'},
-  {year:2026,month:7,label:'2026/7'},
-  {year:2026,month:8,label:'2026/8'},
-  {year:2026,month:9,label:'2026/9'},
-  {year:2026,month:10,label:'2026/10'},
-  {year:2026,month:11,label:'2026/11'},
-  {year:2026,month:12,label:'2026/12'},
-  {year:2027,month:1,label:'2027/1'},
+  {year:2027,month:3,label:'2027/3'},
+  {year:2027,month:4,label:'2027/4'},
+  {year:2027,month:5,label:'2027/5'},
+  {year:2027,month:6,label:'2027/6'},
+  {year:2027,month:7,label:'2027/7'},
+  {year:2027,month:8,label:'2027/8'},
+  {year:2027,month:9,label:'2027/9'},
+  {year:2027,month:10,label:'2027/10'},
+  {year:2027,month:11,label:'2027/11'},
+  {year:2027,month:12,label:'2027/12'},
+  {year:2028,month:1,label:'2028/1'},
 ];
 const LS_RECORD_KEY = 'xrb_monthly_record_v1';
 let monthlyRecord = {};
@@ -1803,7 +1784,7 @@ function toggleAttendIdx(idx) {
 }
 
 function resetAllAttend() {
-  if (!confirm('確定要將所有人的參班設為未參，並清除備餐人員、不要便當名單嗎？\n（「出席記錄」分頁的月份勾選將保留。）')) return;
+  if (!confirm('確定要將所有人的參班設為未參，並清除備餐人員、不要便當名單嗎？')) return;
   for (let i = 0; i < allMembers.length; i++) allMembers[i].attend = false;
   const el1 = document.getElementById('meal-staff-names');
   const el2 = document.getElementById('no-bento-names');
@@ -3142,9 +3123,28 @@ function getThirdSunday(year, month) {
 function formatDate(date) {
   return (date.getMonth() + 1) + '月' + date.getDate() + '日';
 }
+// 116年度（2027/3 ~ 2028/1）班表日期與便當負責區（依服務單位）
+const CLASS_SCHEDULE = [
+  {year:2027,month:3, day:6,area:'太平區'},
+  {year:2027,month:4, day:3,area:'台中區'},
+  {year:2027,month:5, day:8,area:'坪林區'},
+  {year:2027,month:6, day:5,area:'太平區'},
+  {year:2027,month:7, day:3,area:'坪林區'},
+  {year:2027,month:8, day:7,area:'台中區'},
+  {year:2027,month:9, day:4,area:'坪林區'},
+  {year:2027,month:10,day:2,area:'太平區'},
+  {year:2027,month:11,day:6,area:'台中區'},
+  {year:2027,month:12,day:4,area:'台中區'},
+  {year:2028,month:1, day:1,area:'坪林區'},
+];
 function getCurrentThirdSunday() {
   const now = new Date();
-  return getThirdSunday(now.getFullYear(), now.getMonth() + 1);
+  const y = now.getFullYear(), m = now.getMonth() + 1;
+  const hit = CLASS_SCHEDULE.find(c => c.year === y && c.month === m);
+  if (hit) return new Date(hit.year, hit.month - 1, hit.day);
+  // 2027年2月沒有課，顯示下一堂 3/6
+  if (y === 2027 && m === 2) return new Date(2027, 2, 6);
+  return getThirdSunday(y, m);
 }
 
 // init
@@ -3189,22 +3189,9 @@ function openDateEdit() {
   }
 }
 
-// ── 便當輪流：2026/3 ~ 2027/1，共11次（點擊下拉選單）──
-// 2026/3~2026/8：太平→台中→坪林循環
-// 2026/9起改由坪林區負責，之後依續 太平區、台中區、坪林區 輪替至2027/1
-const _areaOrder = ['太平區','台中區','坪林區'];
-const _bentoMonths = [
-  {year:2026,month:3},{year:2026,month:4},{year:2026,month:5},
-  {year:2026,month:6},{year:2026,month:7},{year:2026,month:8},
-  {year:2026,month:9},{year:2026,month:10},{year:2026,month:11},
-  {year:2026,month:12},{year:2027,month:1}
-];
-const _bentoAreas = [
-  '太平區','台中區','坪林區',
-  '太平區','台中區','坪林區',
-  '坪林區','太平區','太平區',
-  '台中區','坪林區'
-];
+// ── 便當負責區：依 CLASS_SCHEDULE 的服務單位（可點擊下拉選單手動更改）──
+// 2027/1 為上年度最後一次課程，保留原負責區
+const _bentoSchedule = [{year:2027,month:1,area:'坪林區'}, ...CLASS_SCHEDULE];
 let _cachedAreaText = '';
 let _cachedAreaBg = 'var(--gold)';
 const LS_AREA_KEY = 'xrb_bento_area';
@@ -3281,12 +3268,8 @@ buildAreaDropdown();
       localStorage.removeItem(LS_AREA_KEY);
     }
   } catch(e) {}
-  const _mIdx = _bentoMonths.findIndex(x=>x.year===_nowY && x.month===_nowM);
-  if (_mIdx === -1) {
-    applyBentoArea('本月不輪流');
-  } else {
-    applyBentoArea(_bentoAreas[_mIdx]);
-  }
+  const _hit = _bentoSchedule.find(x=>x.year===_nowY && x.month===_nowM);
+  applyBentoArea(_hit ? _hit.area : '本月不輪流');
 })();
 
 // ══════════════════════════════════════════
@@ -3722,6 +3705,7 @@ function getFilteredRecordMembers() {
 }
 
 function renderRecord() {
+  if (!document.getElementById('record-page-content')) return; // 出席記錄分頁已移除
   loadMonthlyRecord();
   const members = getFilteredRecordMembers();
   const areaLabels = {'1-1':'台中 1-1','1-3':'太平 1-3','1-4':'坪林 1-4','2區':'2區'};
